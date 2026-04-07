@@ -10,7 +10,7 @@ export default function Navbar () {
         "React.js",
         "Next.js",
         "JavaScript",
-        "Python"
+        "Python",
     ]
 
     useEffect(() => {
