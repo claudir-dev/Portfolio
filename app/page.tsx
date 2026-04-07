@@ -1,8 +1,11 @@
-  import Image from "next/image"
-  import Navbar from "@/components/navbar"
+'use client'
+import Image from "next/image"
+import Navbar from "@/components/navbar"
+import { useState } from "react"
   export default function home () {
+
     return (
-      <div className=" min-h-svh">
+      <div className="h-screen overflow-y-auto">
         <Navbar></Navbar>
       </div>
     )
