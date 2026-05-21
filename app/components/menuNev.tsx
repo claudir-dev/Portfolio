@@ -74,7 +74,7 @@ export default function MenuNav () {
               />
               <h2 className="text-xl font-bold">Dev FullStack</h2>
               <p className="mt-2 text-sm text-gray-400">
-                Apaixonado por código e criar soluções reais.
+                Apaixonado por código e criar soluções reai.
               </p>
               <div className="mt-5 flex gap-4">
                 <button className="rounded-xl border border-white/10 bg-white/5 p-3 hover:bg-white/10" />
