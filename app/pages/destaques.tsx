@@ -19,16 +19,53 @@ import {
 export default function DashboardPage() {
   const { pathname } = useLocation()
 
+  const projects = [
+  {
+    id: 1,
+    title: "Chat-Bot",
+    description: "Este projeto é um chatbot interativo desenvolvido com Next.js, que simula um assistente inteligente capaz de responder perguntas, interagir com o usuário e direcioná-lo para diferentes áreas do sistema, como portfólio, tecnologias e contato..",
+    image: "/public/chat-bot.png",
+    tags: [
+      { label: "Next.js", bg: "bg-blue-500/10", text: "text-blue-400" },
+      { label: "Socket.io", bg: "bg-purple-500/10", text: "text-purple-400" },
+    ],
+  },
+  {
+    id: 2,
+    title: "API-pagamentos",
+    description: "Este projeto é uma aplicação completa de checkout de pagamentos com cartão de crédito, desenvolvida com React.js no frontend e Node.js + Express no backend, utilizando a API do Mercado Pago em ambiente de testes (sandbox).",
+    image: "/public/api-pagamentos.png",
+    tags: [
+      { label: "React", bg: "bg-emerald-500/10", text: "text-emerald-400" },
+      { label: "Node.js", bg: "bg-teal-500/10", text: "text-teal-400" },
+      { label: "Exprees.js", bg: "bg-teal-500/10", text: "text-teal-400" },
+      { label: "@mercadopago/sdk-react", bg: "bg-teal-500/10", text: "text-teal-400" },
+    ],
+  },
+  {
+    id: 3,
+    title: "Prvisão do tempo",
+    description: "Aplicação web de previsão do tempo em tempo real. O projeto permite que o usuário consulte as condições climáticas de qualquer cidade instantaneamente. Desenvolvido com uma interface responsiva em HTML5, CSS3 e JavaScript (ES6+), o sistema consome a API da OpenWeather Map para garantir dados precisos e atualizados.",
+    image: "/public/api-tempo.png",
+    tags: [
+      { label: "HTML5", bg: "bg-orange-500/10", text: "text-orange-400" },
+      { label: "CSS3", bg: "bg-rose-500/10", text: "text-rose-400" },
+      { label: "JavaScript(ES6+)", bg: "bg-rose-500/10", text: "text-rose-400" },
+      { label: "OpenWeather-API", bg: "bg-rose-500/10", text: "text-rose-400" },
+    ],
+  },
+];
+
+
   return (
     <main className="flex min-h-screen bg-[#030712] text-white overflow-hidden">
       {/* SIDEBAR FIXA */}
-
       <MenuNav></MenuNav>
 
       {/* CONTEÚDO */}
-      <section className="ml-[270px] flex-1">
+      <div className="flex-1 absolute flex flex-col ml-[270px]">
         {/* HEADER FIXO */}
-        <header className="fixed right-0 top-0 z-40 flex h-[90px] w-[calc(100%-270px)] items-center justify-between border-b border-white/10 bg-[#030712]/80 px-10 backdrop-blur-xl">
+        <header className="fixed right-0 top-0 z-40 flex h-[150px] w-[calc(100%-270px)] items-center justify-between border-b border-white/10 bg-[#030712]/80 px-10 backdrop-blur-xl">
           <div>
             <h1 className="text-4xl font-bold">
               Olá, eu sou{' '}
@@ -70,11 +107,11 @@ export default function DashboardPage() {
         </header>
 
         {/* PAGE CONTENT */}
-        <div className="min-h-screen px-10 pb-10 pt-[120px]">
+        <div className="px-10 pb-10 pt-[160px]">
           {/* STATS */}
           <div className="grid grid-cols-4 gap-6">
             {[
-              { title: 'Projetos Concluídos', value: '24' },
+              { title: 'Projetos Concluídos', value: '10' },
               { title: 'APIs Integradas',     value: '18' },
               { title: 'Commits',             value: '153' },
               { title: 'Contribuições',       value: '68' },
@@ -105,29 +142,33 @@ export default function DashboardPage() {
             <div className="rounded-3xl border border-white/10 bg-[#0B1120]/80 p-7 backdrop-blur-xl">
               <div className="mb-7 flex items-center justify-between">
                 <h2 className="text-3xl font-bold">Projetos em Destaque</h2>
-                <button className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 hover:bg-white/10">
+                <button className="rounded-xl cursor-pointer border border-white/10 bg-white/5 px-5 py-3 hover:bg-white/10">
                   Ver todos
                 </button>
               </div>
 
               <div className="grid grid-cols-3 gap-5">
-                {[1, 2, 3].map((item) => (
+                {projects.map((project) => (
                   <div
-                    key={item}
-                    className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 transition-all hover:-translate-y-2 hover:border-blue-500/40"
+                    key={project.id}
+                    className="rounded-3xl relative overflow-hidden border border-white/10 bg-white/[0.03] p-4 transition-all hover:-translate-y-2 hover:border-blue-500/40"
                   >
-                    <div className="h-[180px] rounded-2xl bg-gradient-to-br from-blue-600/20 to-purple-600/20" />
-                    <h3 className="mt-5 text-2xl font-bold">ChatHub</h3>
+                    <div className='overflow-hidden w-full'>
+                      <img className={`h-[200px] -ml-3 object-cover scale-111 block w-full rounded-2xl bg-gradient-to-br`} src={project.image} />
+                    </div>
+                    <h3 className="mt-5 text-2xl text-center font-bold">{project.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                      Plataforma de chat em tempo real com salas e chamadas.
+                      {project.description}
                     </p>
-                    <div className="mt-5 flex gap-2">
-                      <span className="rounded-lg bg-blue-500/10 px-3 py-2 text-sm text-blue-400">
-                        Next.js
-                      </span>
-                      <span className="rounded-lg bg-purple-500/10 px-3 py-2 text-sm text-purple-400">
-                        Socket.io
-                      </span>
+                    <div className="mt-5 overflow-x-auto animate-marques whitespace-nowrap scrollbar-none flex gap-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag.label}
+                          className={`rounded-lg ${tag.bg} px-3 py-2 text-sm ${tag.text}`}
+                        >
+                          {tag.label}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -158,7 +199,7 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </main>
   )
 }

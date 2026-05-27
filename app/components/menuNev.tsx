@@ -21,7 +21,7 @@ export default function MenuNav () {
   { name: 'Dashboard',    icon: LayoutDashboard, path: '/' },
   { name: 'Projetos',     icon: FolderKanban,    path: '/projeto' },
   { name: 'Sobre mim',    icon: User,            path: '/sobre' },
-  { name: 'Skills',       icon: Brain,           path: '/skills' },
+  { name: 'Skills',       icon: Brain,           path: '/tecnologias' },
   { name: 'Experiência',  icon: Briefcase,       path: '/experiencia' },
   { name: 'Certificados', icon: Award,           path: '/certificados' },
   { name: 'Contato',      icon: Mail,            path: '/contato' },
@@ -29,8 +29,8 @@ export default function MenuNav () {
     const { pathname } = useLocation()
 
     return (
-    <aside className="fixed left-0 top-0 z-50 h-screen w-[270px] border-r border-white/10 bg-[#050816]/90 backdrop-blur-xl">
-        <div className="flex h-full flex-col overflow-y-auto justify-between p-6">
+    <aside className="fixed top-0 left-0 h-screen w-[270px] scrollbar-none overflow-y-scroll border-r border-white/10 bg-[#050816]/90 backdrop-blur-xl">
+        <div className="flex h-full flex-col justify-between p-6">
           <div>
             {/* LOGO */}
             <div className="mb-12 flex items-center gap-3">
